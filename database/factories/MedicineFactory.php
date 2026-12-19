@@ -16,9 +16,15 @@ class MedicineFactory extends Factory
      * @return array<string, mixed>
      */
     public function definition(): array
-    {
-        return [
-            //
-        ];
-    }
+{
+    return [
+        'manufacturer_id' => \App\Models\Manufacturer::factory(),
+        'name' => mb_convert_case(fake()->unique()->words(rand(2, 3), true), MB_CASE_TITLE, 'UTF-8'),
+        'description' => fake()->optional()->realText(120),
+        'form' => fake()->randomElement(['таблетки', 'капсулы', 'сироп', 'мазь', 'раствор', 'гранулы', 'спрей']),
+        'dosage_mg' => fake()->randomElement([10, 25, 40, 50, 75, 100, 200, 250, 500, 875, 1000]),
+        'price' => fake()->randomFloat(2, 350, 15000),
+        'by_prescription' => fake()->boolean(30),
+    ];
+}
 }
