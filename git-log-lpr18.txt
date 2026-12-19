@@ -1,0 +1,145 @@
+commit 931c3529ef6e7895de6cb626e426badd0792ae86
+Author: Нуртазин Салахуддин <nosok0406@gmail.com>
+Date:   2026-12-19 11:07:09 +0500
+
+    ЛПР18 доп: статистика, производители и страница 404
+
+ app/Http/Controllers/CatalogController.php      | 26 ++++++++++++++++++++++---
+ resources/views/catalog/manufacturers.blade.php | 17 ++++++++++++++++
+ resources/views/catalog/stats.blade.php         | 21 ++++++++++++++++++++
+ resources/views/errors/404.blade.php            |  9 +++++++++
+ routes/web.php                                  |  1 +
+ 5 files changed, 71 insertions(+), 3 deletions(-)
+
+commit 5bb444a19c5a6484ead69df493492c5d09b95c9e
+Author: Нуртазин Салахуддин <nosok0406@gmail.com>
+Date:   2026-12-18 13:31:11 +0500
+
+    ЛПР18 п.6: POST-форма
+
+ app/Http/Controllers/PageController.php | 17 +++++++++++++++--
+ resources/views/feedback.blade.php      | 12 ++++++++++++
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+
+commit bfc13ca38f72465c0ac3327608fb8255150bd811
+Author: Нуртазин Салахуддин <nosok0406@gmail.com>
+Date:   2026-12-18 13:20:28 +0500
+
+    ЛПР18 п.5: Blade-шаблоны
+
+ resources/views/catalog/index.blade.php | 62 +++++++++++++++++++++++++++++++++
+ resources/views/catalog/show.blade.php  | 37 ++++++++++++++++++++
+ resources/views/layouts/app.blade.php   | 32 +++++++++++++++++
+ 3 files changed, 131 insertions(+)
+
+commit 051123dc4e94fe18bc17335e4e30168776e4f5e3
+Author: Нуртазин Салахуддин <nosok0406@gmail.com>
+Date:   2026-12-18 13:12:50 +0500
+
+    ЛПР18 п.4: контроллер каталога
+
+ app/Http/Controllers/CatalogController.php | 146 +++++++++++++++++++++++++++++
+ app/Http/Controllers/PageController.php    |  10 ++
+ routes/web.php                             |  17 +++-
+ 3 files changed, 171 insertions(+), 2 deletions(-)
+
+commit 2ea0d5e7f4b7bfbda818b50a74b9bc772761ceed
+Author: Нуртазин Салахуддин <nosok0406@gmail.com>
+Date:   2026-12-18 13:11:11 +0500
+
+    ЛПР18 п.3: маршрут с параметром
+
+ routes/web.php | 3 +++
+ 1 file changed, 3 insertions(+)
+
+commit e9768743d64627f0f47fa13661b7d8cfac5a86bb
+Author: Нуртазин Салахуддин <nosok0406@gmail.com>
+Date:   2026-12-18 13:02:12 +0500
+
+    ЛПР18 п.2: настройки .env и config/lab.php
+
+ config/lab.php | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+commit 706bf8bbafcebe48d23dd02ad05a650382a7b4b3
+Merge: b057560 fa1034b
+Author: Нуртазин Салахуддин <nosok0406@gmail.com>
+Date:   2026-12-18 12:48:31 +0500
+
+    Merge branch 'main' of https://github.com/NurtazinS/18laba
+
+commit b0575604365ac6b07bd52148309eee98bdbf3669
+Author: Нуртазин Салахуддин <nosok0406@gmail.com>
+Date:   2026-12-18 12:46:56 +0500
+
+    ЛПР18 п.1: установка Laravel
+
+ .editorconfig                                      |   18 +
+ .env.example                                       |   65 +
+ .gitattributes                                     |   11 +
+ .gitignore                                         |   27 +
+ .npmrc                                             |    2 +
+ AGENTS.md                                          |   47 +
+ CLAUDE.md                                          |   47 +
+ README.md                                          |   58 +
+ app/Http/Controllers/Controller.php                |    8 +
+ app/Models/User.php                                |   32 +
+ app/Providers/AppServiceProvider.php               |   24 +
+ artisan                                            |   18 +
+ bootstrap/app.php                                  |   21 +
+ bootstrap/cache/.gitignore                         |    2 +
+ bootstrap/providers.php                            |    7 +
+ composer.json                                      |   86 +
+ composer.lock                                      | 8578 ++++++++++++++++++++
+ config/app.php                                     |  126 +
+ config/auth.php                                    |  117 +
+ config/cache.php                                   |  136 +
+ config/database.php                                |  184 +
+ config/filesystems.php                             |   80 +
+ config/logging.php                                 |  140 +
+ config/mail.php                                    |  118 +
+ config/queue.php                                   |  129 +
+ config/services.php                                |   38 +
+ config/session.php                                 |  233 +
+ database/.gitignore                                |    1 +
+ database/factories/UserFactory.php                 |   45 +
+ .../0001_01_01_000000_create_users_table.php       |   49 +
+ .../0001_01_01_000001_create_cache_table.php       |   35 +
+ .../0001_01_01_000002_create_jobs_table.php        |   59 +
+ database/seeders/DatabaseSeeder.php                |   25 +
+ package.json                                       |   19 +
+ phpunit.xml                                        |   36 +
+ public/.htaccess                                   |   25 +
+ public/favicon.ico                                 |    0
+ public/index.php                                   |   20 +
+ public/robots.txt                                  |    2 +
+ resources/css/app.css                              |    9 +
+ resources/js/app.js                                |    1 +
+ resources/views/welcome.blade.php                  |  223 +
+ routes/console.php                                 |    8 +
+ routes/web.php                                     |    7 +
+ storage/app/.gitignore                             |    4 +
+ storage/app/private/.gitignore                     |    2 +
+ storage/app/public/.gitignore                      |    2 +
+ storage/framework/.gitignore                       |   10 +
+ storage/framework/cache/.gitignore                 |    4 +
+ storage/framework/cache/data/.gitignore            |    2 +
+ storage/framework/cache/locks/.gitignore           |    2 +
+ storage/framework/sessions/.gitignore              |    2 +
+ storage/framework/testing/.gitignore               |    2 +
+ storage/framework/views/.gitignore                 |    2 +
+ storage/logs/.gitignore                            |    2 +
+ tests/Feature/ExampleTest.php                      |   19 +
+ tests/TestCase.php                                 |   10 +
+ tests/Unit/ExampleTest.php                         |   16 +
+ vite.config.js                                     |   24 +
+ 59 files changed, 11019 insertions(+)
+
+commit fa1034b0cccd18c1fd5ac6918e0b9668df32cf06
+Author: SaLLy <nosok0406@gmail.com>
+Date:   2026-12-18 12:45:19 +0500
+
+    Initial commit
+
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
