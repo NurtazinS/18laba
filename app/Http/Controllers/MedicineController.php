@@ -62,7 +62,11 @@ class MedicineController extends Controller
     }
 
     public function destroy(Medicine $medicine)
-    {
-        // реализуем в части 6
-    }
+{
+    $medicine->delete();
+
+    return redirect()
+        ->route('medicines.index')
+        ->with('status', "Удалено: {$medicine->name}");
+}
 }
