@@ -8,6 +8,7 @@ Route::get('/', fn () => redirect()->route('catalog.index'));
 
 Route::prefix('catalog')->name('catalog.')->controller(CatalogController::class)->group(function () {
     Route::get('/', 'index')->name('index');
+    Route::get('/stats', 'stats')->name('stats');
     Route::get('/manufacturer/{manufacturer?}', 'byManufacturer')->name('manufacturer');
     Route::get('/code/{code}', 'byCode')
         ->where('code', '[A-Z]{2}-[0-9]{4}')

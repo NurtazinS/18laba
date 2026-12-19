@@ -132,15 +132,35 @@ class CatalogController extends Controller
     {
         $medicines = collect($this->medicines());
 
-        if ($manufacturer) {
-            $medicines = $medicines->where('manufacturer', $manufacturer);
+        if (! $manufacturer) {
+            $manufacturers = $medicines->pluck('manufacturer')->unique()->values();
+
+            return view('catalog.manufacturers', [
+                'title' => 'Производители',
+                'manufacturers' => $manufacturers,
+            ]);
         }
 
+        $medicines = $medicines->where('manufacturer', $manufacturer);
+
         return view('catalog.index', [
-            'title' => $manufacturer ? "Препараты: {$manufacturer}" : 'Все производители',
+            'title' => "Препараты: {$manufacturer}",
             'medicines' => $medicines,
             'search' => null,
             'sort' => 'name',
+        ]);
+    }
+
+    public function stats()
+    {
+        $medicines = collect($this->medicines());
+
+        return view('catalog.stats', [
+            'title' => 'Статистика каталога',
+            'count' => $medicines->count(),
+            'avgPrice' => $medicines->avg('price'),
+            'minPrice' => $medicines->min('price'),
+            'maxPrice' => $medicines->max('price'),
         ]);
     }
 }
