@@ -10,9 +10,10 @@
     <div class="container">
         <a class="navbar-brand" href="{{ route('catalog.index') }}">{{ config('app.name') }}</a>
         <div class="navbar-nav">
-            <a class="nav-link text-light" href="{{ route('catalog.index') }}">Каталог</a>
-            <a class="nav-link text-light" href="{{ route('feedback.form') }}">Обратная связь</a>
-        </div>
+    <a class="nav-link text-light" href="{{ route('catalog.index') }}">Каталог</a>
+    <a class="nav-link text-light" href="{{ route('medicines.index') }}">Препараты (БД)</a>
+    <a class="nav-link text-light" href="{{ route('feedback.form') }}">Обратная связь</a>
+</div>
     </div>
 </nav>
 <main class="container flex-grow-1">
